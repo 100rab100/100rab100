@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="44" viewBox="0 0 190 44" role="img"><title>See my portfolio</title>
+<defs><clipPath id="c"><rect x="1" y="1" width="188" height="42" rx="10"/></clipPath></defs>
+<style>.s{animation:s 4s ease-in-out infinite}@keyframes s{0%,55%{transform:translateX(-80px) skewX(-20deg)}100%{transform:translateX(260px) skewX(-20deg)}}@media (prefers-reduced-motion:reduce){.s{display:none}}</style>
+<rect x="1" y="1" width="188" height="42" rx="10" fill="#ffb81c"/><g clip-path="url(#c)"><rect class="s" width="34" height="44" fill="#fff" opacity=".55"/></g>
+<text x="95" y="28" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#0c1d30">See my portfolio</text></svg>
