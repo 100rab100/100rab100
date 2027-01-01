@@ -1,34 +1,47 @@
-# Saurabh Patil
+<p align="center">
+  <a href="https://100rab100.github.io"><img src="assets/banner.svg" width="100%" alt="Saurabh Patil, Data Engineer and Python Developer. I build pipelines with Python, PySpark and SQL."></a>
+</p>
 
-**Data Engineer and Python Developer** in Pune, India
+<p align="center">
+  <a href="https://100rab100.github.io"><img src="assets/portfolio.svg" height="44" alt="See my portfolio"></a>
+  <a href="https://www.linkedin.com/in/100abh-patil/"><img src="assets/linkedin.svg" height="44" alt="LinkedIn"></a>
+  <a href="https://100rab100.github.io/Saurabh_Patil_CV.pdf"><img src="assets/cv.svg" height="44" alt="Download my CV"></a>
+</p>
 
-I build data pipelines with Python, PySpark and SQL. I have 3+ years of experience and currently work at Infosys. In my previous role at Pratiti Technologies, I improved data pipeline performance by 87% through query optimization and caching.
-
-**[See my portfolio](https://100rab100.github.io)** · [LinkedIn](https://www.linkedin.com/in/100abh-patil/) · [Download my CV](https://100rab100.github.io/Saurabh_Patil_CV.pdf)
+I'm a data engineer in Pune, India, with 3+ years of experience, currently at Infosys. In my previous role at Pratiti Technologies, I improved data pipeline performance by 87% through query optimization and caching.
 
 ## Projects to look at
 
-| Project | What it does | Built with |
-|---|---|---|
-| [IPL data analysis](https://github.com/100rab100/IPL-data-analysis-apache-spark-project) | Reads IPL match data from S3, cleans it, and analyses top scorers, powerplay bowling and the effect of the toss | PySpark, Spark SQL, Matplotlib |
-| [Music store analysis](https://github.com/100rab100/Music-Store-Data-Analysis-) | Answers business questions from a music store database | SQL |
-| [IPL dashboard](https://github.com/100rab100/IPL-analysis-in-POWER-BI) | Reports on ball-by-ball IPL data from 2008 to 2022 | Power BI, SQL |
+### [IPL data analysis](https://github.com/100rab100/IPL-data-analysis-apache-spark-project)
+Reads IPL match data from S3, cleans it, and analyses top scorers, powerplay bowling and the effect of the toss.<br>
+`PySpark` `Spark SQL` `Matplotlib`
 
-## Daily practice
+### [IPL dashboard](https://github.com/100rab100/IPL-analysis-in-POWER-BI)
+Reports on ball-by-ball IPL data from 2008 to 2022.<br>
+`Power BI` `SQL`
 
-- **[SQL practice](https://github.com/100rab100/sql-practice):** working through 600 questions, from basic queries to window functions
-- **[DSA in Python](https://github.com/100rab100/dsa-python):** working through 320 problems, with the time and space complexity of each solution
+### [Music store analysis](https://github.com/100rab100/Music-Store-Data-Analysis-)
+Answers business questions from a music store database.<br>
+`SQL`
+
+## What I practise every day
+
+| [SQL practice](https://github.com/100rab100/sql-practice) | [DSA in Python](https://github.com/100rab100/dsa-python) |
+|---|---|
+| Working through 600 questions, from basic queries to window functions | Working through 320 problems, with the time and space complexity of each solution |
 
 ## Tools I use
 
+<img src="assets/tools.svg" width="100%" alt="A moving strip of the tools listed in the table below">
+
 | Area | Tools |
 |---|---|
-| Languages | Python, SQL, Java |
-| Data engineering | PySpark, Azure Databricks, Azure Data Factory, Apache NiFi, Apache Airflow |
-| Storage and databases | ADLS Gen2, AWS S3, MySQL, PostgreSQL, Elasticsearch |
-| Backend and testing | FastAPI, Pytest, Postman |
-| Reporting | Power BI, Tableau |
-| Developer tools | Git, Docker, Linux |
+| **Languages** | `Python` `SQL` `Java` |
+| **Data engineering** | `PySpark` `Azure Databricks` `Azure Data Factory` `Apache NiFi` `Apache Airflow` |
+| **Storage and databases** | `ADLS Gen2` `AWS S3` `MySQL` `PostgreSQL` `Elasticsearch` |
+| **Backend and testing** | `FastAPI` `Pytest` `Postman` |
+| **Reporting** | `Power BI` `Tableau` |
+| **Developer tools** | `Git` `Docker` `Linux` |
 
 ## Certifications
 
