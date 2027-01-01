@@ -1,14 +1,44 @@
-<h1 align="center">Hi 👋, I'm Saurabh patil</h1>
-<h3 align="center">Machine learning enthusiastic and python developer</h3> 
-<img align="right" alt="coding" width="400" src="https://camo.githubusercontent.com/5ddf73ad3a205111cf8c686f687fc216c2946a75005718c8da5b837ad9de78c9/68747470733a2f2f7468756d62732e6766796361742e636f6d2f4576696c4e657874446576696c666973682d736d616c6c2e676966">
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/saurabh-patil-17216a210/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="saurabh-patil-17216a210/" height="30" width="40" /></a>
-<a href="https://instagram.com/saurabhpatil459" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="saurabhpatil459" height="30" width="40" /></a>
-<a href="https://www.leetcode.com/100rabh_patila/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="100rabh_patila/" height="30" width="40" /></a>
-</p>
+# Saurabh Patil
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.djangoproject.com/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/django.svg" alt="django" width="40" height="40"/> </a> <a href="https://flask.palletsprojects.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/pocoo_flask/pocoo_flask-icon.svg" alt="flask" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://opencv.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/opencv/opencv-icon.svg" alt="opencv" width="40" height="40"/> </a> <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://www.rust-lang.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rust/rust-plain.svg" alt="rust" width="40" height="40"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="40" height="40"/> </a> <a href="https://seaborn.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="seaborn" width="40" height="40"/> </a> <a href="https://www.tensorflow.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" alt="tensorflow" width="40" height="40"/> </a> </p>
+**Data Engineer and Python Developer** in Pune, India
 
+I build data pipelines with Python, PySpark and SQL. I have 3+ years of experience and currently work at Infosys. In my previous role at Pratiti Technologies, I improved data pipeline performance by 87% through query optimization and caching.
 
+**[See my portfolio](https://100rab100.github.io)** · [LinkedIn](https://www.linkedin.com/in/100abh-patil/) · [Download my CV](https://100rab100.github.io/Saurabh_Patil_CV.pdf)
+
+## Projects to look at
+
+| Project | What it does | Built with |
+|---|---|---|
+| [IPL data analysis](https://github.com/100rab100/IPL-data-analysis-apache-spark-project) | Reads IPL match data from S3, cleans it, and analyses top scorers, powerplay bowling and the effect of the toss | PySpark, Spark SQL, Matplotlib |
+| [Music store analysis](https://github.com/100rab100/Music-Store-Data-Analysis-) | Answers business questions from a music store database | SQL |
+| [IPL dashboard](https://github.com/100rab100/IPL-analysis-in-POWER-BI) | Reports on ball-by-ball IPL data from 2008 to 2022 | Power BI, SQL |
+
+## Daily practice
+
+- **[SQL practice](https://github.com/100rab100/sql-practice):** working through 600 questions, from basic queries to window functions
+- **[DSA in Python](https://github.com/100rab100/dsa-python):** working through 320 problems, with the time and space complexity of each solution
+
+## Tools I use
+
+| Area | Tools |
+|---|---|
+| Languages | Python, SQL, Java |
+| Data engineering | PySpark, Azure Databricks, Azure Data Factory, Apache NiFi, Apache Airflow |
+| Storage and databases | ADLS Gen2, AWS S3, MySQL, PostgreSQL, Elasticsearch |
+| Backend and testing | FastAPI, Pytest, Postman |
+| Reporting | Power BI, Tableau |
+| Developer tools | Git, Docker, Linux |
+
+## Certifications
+
+- [Microsoft Fabric Data Engineer Associate (DP-700)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/56164FCC8C801099?sharingId=C7817B22B30392D1)
+- [Azure Databricks Data Engineer Associate (DP-750)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/83F5EA3FBDA6C269?sharingId=C7817B22B30392D1)
+- [GitHub Copilot (GH-300)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/D85BEF408FAC41DD?sharingId=C7817B22B30392D1)
+- [Azure Data Fundamentals (DP-900)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/5BBD40F9C3ACC63B?sharingId=C7817B22B30392D1)
+- [Azure Fundamentals (AZ-900)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/E364CBA768F31549?sharingId=C7817B22B30392D1)
+- AWS Certified Cloud Practitioner
+
+## Contact
+
+Want to talk about data engineering or Python? Reach me through [my portfolio](https://100rab100.github.io/#contact) or [LinkedIn](https://www.linkedin.com/in/100abh-patil/).
