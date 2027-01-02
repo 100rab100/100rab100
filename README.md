@@ -26,7 +26,7 @@ Answers business questions from a music store database.<br>
 
 ## What I practise every day
 
-<img src="assets/contributions.svg" width="100%" alt="An animated 3D graph of my GitHub contributions over the last 12 weeks, one block a day">
+<a href="https://100rab100.github.io/#practice"><img src="assets/contributions.svg" width="100%" alt="An animated 3D graph of my GitHub contributions over the last 12 weeks, one block a day"></a>
 
 | [SQL practice](https://github.com/100rab100/sql-practice) | [DSA in Python](https://github.com/100rab100/dsa-python) |
 |---|---|
