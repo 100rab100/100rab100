@@ -26,6 +26,8 @@ Answers business questions from a music store database.<br>
 
 ## What I practise every day
 
+<img src="assets/contributions.svg" width="100%" alt="An animated 3D graph of my GitHub contributions over the last 12 weeks, one block a day">
+
 | [SQL practice](https://github.com/100rab100/sql-practice) | [DSA in Python](https://github.com/100rab100/dsa-python) |
 |---|---|
 | Working through 600 questions, from basic queries to window functions | Working through 320 problems, with the time and space complexity of each solution |
