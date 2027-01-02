@@ -38,17 +38,25 @@ $max = [Math]::Max(1, ($show | Measure-Object count -Maximum).Maximum)
 $a = [Math]::Min(32, 470 / ($n + 7)); $b = $a / 2; $x0 = 322 + $a; $y0 = 337 - 7 * $b; $s = $a - 3; $skew = Num ([Math]::Atan(0.5) * 180 / [Math]::PI)
 # No contributions: navy. Any contribution: yellow, lighter on the biggest days.
 $top = @('#1d3a5a', '#ffb81c', '#ffb81c', '#ffb81c', '#ffd568'); $lft = @('#152c46', '#c98a0c', '#c98a0c', '#c98a0c', '#dba32a'); $rgt = @('#11253b', '#9c6a06', '#9c6a06', '#9c6a06', '#b38016')
-$sb = New-Object Text.StringBuilder
+$sb = New-Object Text.StringBuilder; $labels = ''
+$recent = @($show | Select-Object -Last 7 | ForEach-Object { $_.date })
 foreach ($d in ($show | Sort-Object @{e = { $_.row - $_.week } }, row)) {
   $w = $d.week - $first; $r = $d.row; $l = $d.level
   $h = if ($d.count) { 12 + 52 * [Math]::Sqrt($d.count / $max) } else { 4 }
   $hw = Num $s; $hh = $s / 2; $hs = Num $h
   $delay = 'animation-delay:{0}s,{1}s' -f (Num ($w * .09 + $r * .05)), (Num (3 + $w * .16 + $r * .09))
-  $g = '<g transform="translate({0} {1})">' -f (Num ($x0 + ($w + $r) * $a)), (Num ($y0 + ($r - $w) * $b))
+  $many = if ($d.count -eq 1) { '1 contribution' } else { "$($d.count) contributions" }
+  $g = '<g data-d="{2}: {3}" transform="translate({0} {1})">' -f (Num ($x0 + ($w + $r) * $a)), (Num ($y0 + ($r - $w) * $b)), (Day $d.date 'ddd, d MMM yyyy'), $many
   if ($d.count) { $sc = ' class="s" style="' + $delay + '"'; $tc = ' class="t" style="--h:' + $hs + 'px;' + $delay + '"' } else { $sc = ''; $tc = '' }
   $g += '<g transform="translate(-{0} 0) skewY({1})"><rect{2} y="-{3}" width="{0}" height="{3}" fill="{4}"/></g>' -f $hw, $skew, $sc, $hs, $lft[$l]
   $g += '<g transform="translate(0 {0}) skewY(-{1})"><rect{2} y="-{3}" width="{4}" height="{3}" fill="{5}"/></g>' -f (Num $hh), $skew, $sc, $hs, $hw, $rgt[$l]
-  $g += '<g transform="translate(0 -{0})"><path{1} d="M0-{2}L{3} 0 0 {2}-{3} 0z" fill="{4}"/></g></g>' -f $hs, $tc, (Num $hh), $hw, $top[$l]
+  $face = 'd="M0-{0}L{1} 0 0 {0}-{1} 0z"' -f (Num $hh), $hw; $flash = ''; $at = [Array]::IndexOf($recent, $d.date)
+  if ($at -ge 0) {
+    $f = '<g class="f{0}" style="animation-delay:{1}s">' -f $(if ($at -eq $recent.Count - 1) { ' z' }), (2 + 2 * $at)
+    $flash = "$f<path$tc $face fill=`"#fff`"/></g>"
+    $labels += $f + ('<text class="m b" x="36" y="240">{0}</text><text class="k" x="36" y="261">{1}</text></g>' -f (Day $d.date 'ddd, d MMM yyyy'), $many)
+  }
+  $g += '<g transform="translate(0 -{0})"><path{1} {2} fill="{3}"/>{4}</g></g>' -f $hs, $tc, $face, $top[$l], $flash
   [void]$sb.AppendLine($g)
 }
 # The date of the last day in each week, and the weekdays along the other edge
@@ -61,25 +69,27 @@ foreach ($r in 0..6) {
 }
 $range = (Day $show[0].date 'd MMM yyyy') + ' to ' + (Day $show[-1].date 'd MMM yyyy')
 $since = if ($streak) { ', since ' + (Day $days[$i + 1].date 'd MMM') } else { '' }
-$totalText =$total.ToString('N0', $inv); $dayWord = if ($streak -eq 1) { 'day' } else { 'days' }
+$totalText = $total.ToString('N0', $inv); $dayWord = if ($streak -eq 1) { 'day' } else { 'days' }
 $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 372" role="img" aria-label="$totalText contributions in the last year. Current streak: $streak $dayWord.">
 <style>
 text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#a9bdd0}
-.n{font-weight:700;font-size:54px;fill:#ffb81c}.m{font-size:18px;fill:#eef4fa}.k{font-size:14px}.d{font-size:13px}
+.n{font-weight:700;font-size:54px;fill:#ffb81c}.m{font-size:18px;fill:#eef4fa}.k{font-size:14px}.d{font-size:13px}.b{font-weight:600}
 .s{transform-origin:0 0;animation:up .9s cubic-bezier(.2,.8,.3,1) backwards,wave 7s ease-in-out infinite}
 .t{animation:upt .9s cubic-bezier(.2,.8,.3,1) backwards,wavet 7s ease-in-out infinite}
 @keyframes up{from{transform:scaleY(0)}}
 @keyframes upt{from{transform:translateY(var(--h))}}
 @keyframes wave{0%,24%,100%{transform:scaleY(1)}12%{transform:scaleY(1.3)}}
 @keyframes wavet{0%,24%,100%{transform:translateY(0)}12%{transform:translateY(calc(var(--h)*-.3))}}
-@media(prefers-reduced-motion:reduce){.s,.t{animation:none}}
+.f{opacity:0;animation:show 14s linear infinite}
+@keyframes show{0%,14.2%,100%{opacity:0}1%,13.2%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s,.t,.f{animation:none}.z{opacity:1}}
 </style>
 <rect width="846" height="372" rx="14" fill="#0c1d30"/>
 <text class="n" x="36" y="76">$totalText</text><text class="m" x="36" y="104">contributions in the last year</text>
 <text class="n" x="36" y="172">$streak</text><text class="m" x="36" y="200">$dayWord in a row$since</text>
 <text class="k" x="36" y="306">$range</text><text class="k" x="36" y="326">One block a day. Taller means</text><text class="k" x="36" y="346">more contributions.</text>
-$($sb.ToString())</svg>
+$($sb.ToString())$labels</svg>
 "@
 $path = if ([IO.Path]::IsPathRooted($Out)) { $Out } else { Join-Path (Get-Location).Path $Out }
 [IO.File]::WriteAllText($path, $svg.Replace("`r`n", "`n"), (New-Object Text.UTF8Encoding $false))
