@@ -6,6 +6,7 @@ text{font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif}
 .d{animation-duration:12s;animation-timing-function:linear;animation-iteration-count:infinite}
 .in{animation:in .9s cubic-bezier(.2,.8,.2,1) both}.in2{animation-delay:.25s}
 @keyframes in{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.wave{animation:wave 3s ease-in-out infinite}@keyframes wave{0%,50%,100%{transform:rotate(0)}8%,24%{transform:rotate(16deg)}16%,32%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}}
 @keyframes slot{0%,32%{opacity:1}33.3%,100%{opacity:0}}
 .cur{animation:blink .9s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .flow{stroke-dasharray:10 10;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}
@@ -94,7 +95,7 @@ text{font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif}
 </style>
 <g clip-path="url(#k)">
 <rect width="800" height="340" fill="#0c1d30"/>
-<text class="in" x="40" y="78" font-size="56" font-weight="700" fill="#eef4f9">Saurabh Patil</text>
+<g class="in"><text x="40" y="78" font-size="56" font-weight="700" fill="#eef4f9" textLength="536">Hi, I'm Saurabh Patil</text><g transform="translate(624 74)"><text class="wave" x="-28" y="2" font-size="50">&#128075;</text></g></g>
 <text class="in in2" x="40" y="118" font-size="28" font-weight="600" fill="#ffb81c">Data Engineer and Python Developer</text>
 <g font-size="24" fill="#b4c6d6"><g id="s0"><text x="40" y="160" textLength="490">I build pipelines with Python, PySpark and SQL</text><g id="c0" class="cover"><rect x="38" y="134" width="760" height="36" fill="#0c1d30"/><rect class="cur" x="40" y="139" width="3" height="26" fill="#ffb81c"/></g></g><g id="s1"><text x="40" y="160" textLength="400">3+ years of experience, now at Infosys</text><g id="c1" class="cover"><rect x="38" y="134" width="760" height="36" fill="#0c1d30"/><rect class="cur" x="40" y="139" width="3" height="26" fill="#ffb81c"/></g></g><g id="s2"><text x="40" y="160" textLength="395">Improved pipeline performance by 87%</text><g id="c2" class="cover"><rect x="38" y="134" width="760" height="36" fill="#0c1d30"/><rect class="cur" x="40" y="139" width="3" height="26" fill="#ffb81c"/></g></g></g>
 <path class="flow" d="M412 232H600M412 260H600M412 288H600" stroke="#31506f" stroke-width="2"/>
