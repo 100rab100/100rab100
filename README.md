@@ -50,7 +50,7 @@ Answers business questions from a music store database.<br>
 - [GitHub Copilot (GH-300)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/D85BEF408FAC41DD?sharingId=C7817B22B30392D1)
 - [Azure Data Fundamentals (DP-900)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/5BBD40F9C3ACC63B?sharingId=C7817B22B30392D1)
 - [Azure Fundamentals (AZ-900)](https://learn.microsoft.com/api/credentials/share/en-us/SaurabhSunilPatil-4145/E364CBA768F31549?sharingId=C7817B22B30392D1)
-- AWS Certified Cloud Practitioner
+- [AWS Certified Cloud Practitioner](https://www.credly.com/badges/a9cc21e9-5508-4f96-976b-8196bb3f6383/public_url)
 
 ## Contact
 
