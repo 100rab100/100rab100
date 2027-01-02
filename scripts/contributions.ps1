@@ -1,4 +1,5 @@
-# Draws the last 12 weeks of public GitHub contributions as an animated 3D SVG.
+# Draws public GitHub contributions as an animated 3D SVG: the last 12 weeks,
+# starting from the first active day in them.
 # Works in Windows PowerShell 5.1 and PowerShell 7.
 param([string]$User = '100rab100', [string]$Out = 'assets/contributions.svg', [int]$Weeks = 12)
 $ErrorActionPreference = 'Stop'
@@ -27,29 +28,44 @@ $streak = 0; while ($i -ge 0 -and $days[$i].count -gt 0) { $streak++; $i-- }
 
 $last = ($days | Measure-Object week -Maximum).Maximum; $first = $last - $Weeks + 1
 $show = @($days | Where-Object { $_.week -ge $first })
+# Leave out the empty days before the first active one
+$start = @($show | Where-Object { $_.count -gt 0 })[0]
+if ($start) { $show = @($show | Where-Object { $_.date -ge $start.date }); $first = $start.week }
+$n = $last - $first + 1
+function Day($d, $f) { [datetime]::ParseExact($d, 'yyyy-MM-dd', $inv).ToString($f, $inv) }
 $max = [Math]::Max(1, ($show | Measure-Object count -Maximum).Maximum)
 
-$a = 26; $b = 13; $x0 = 348; $y0 = 252; $s = 23; $skew = Num ([Math]::Atan(0.5) * 180 / [Math]::PI)
+$a = [Math]::Min(32, 470 / ($n + 7)); $b = $a / 2; $x0 = 322 + $a; $y0 = 337 - 7 * $b; $s = $a - 3; $skew = Num ([Math]::Atan(0.5) * 180 / [Math]::PI)
 $top = @('#1d3a5a', '#4d86ba', '#86b9e6', '#ffb81c', '#ffd568'); $lft = @('#152c46', '#2f5f8c', '#4f86b8', '#c98a0c', '#dba32a'); $rgt = @('#11253b', '#244c72', '#3b6d9b', '#9c6a06', '#b38016')
 $sb = New-Object Text.StringBuilder
 foreach ($d in ($show | Sort-Object @{e = { $_.row - $_.week } }, row)) {
   $w = $d.week - $first; $r = $d.row; $l = $d.level
   $h = if ($d.count) { 12 + 52 * [Math]::Sqrt($d.count / $max) } else { 4 }
-  $hw = $s; $hh = $s / 2; $hs = Num $h
+  $hw = Num $s; $hh = $s / 2; $hs = Num $h
   $delay = 'animation-delay:{0}s,{1}s' -f (Num ($w * .09 + $r * .05)), (Num (3 + $w * .16 + $r * .09))
-  $g = '<g transform="translate({0} {1})">' -f ($x0 + ($w + $r) * $a), ($y0 + ($r - $w) * $b)
+  $g = '<g transform="translate({0} {1})">' -f (Num ($x0 + ($w + $r) * $a)), (Num ($y0 + ($r - $w) * $b))
   if ($d.count) { $sc = ' class="s" style="' + $delay + '"'; $tc = ' class="t" style="--h:' + $hs + 'px;' + $delay + '"' } else { $sc = ''; $tc = '' }
   $g += '<g transform="translate(-{0} 0) skewY({1})"><rect{2} y="-{3}" width="{0}" height="{3}" fill="{4}"/></g>' -f $hw, $skew, $sc, $hs, $lft[$l]
   $g += '<g transform="translate(0 {0}) skewY(-{1})"><rect{2} y="-{3}" width="{4}" height="{3}" fill="{5}"/></g>' -f (Num $hh), $skew, $sc, $hs, $hw, $rgt[$l]
   $g += '<g transform="translate(0 -{0})"><path{1} d="M0-{2}L{3} 0 0 {2}-{3} 0z" fill="{4}"/></g></g>' -f $hs, $tc, (Num $hh), $hw, $top[$l]
   [void]$sb.AppendLine($g)
 }
-$totalText = $total.ToString('N0', $inv); $dayWord = if ($streak -eq 1) { 'day' } else { 'days' }
+# The date of the last day in each week, and the weekdays along the other edge
+foreach ($g in ($show | Group-Object week)) {
+  $d = $g.Group[-1]; $w = $d.week - $first
+  [void]$sb.AppendLine(('<text class="d" x="{0}" y="{1}">{2}</text>' -f (Num ($x0 + ($w + $d.row + .5) * $a + 5)), (Num ($y0 + ($d.row - $w + .5) * $b + 11)), (Day $d.date 'd MMM')))
+}
+foreach ($r in 0..6) {
+  [void]$sb.AppendLine(('<text class="d" x="{0}" y="{1}" text-anchor="end">{2}</text>' -f (Num ($x0 + ($r - .5) * $a - 5)), (Num ($y0 + ($r + .5) * $b + 11)), @('Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')[$r]))
+}
+$range = (Day $show[0].date 'd MMM yyyy') + ' to ' + (Day $show[-1].date 'd MMM yyyy')
+$since = if ($streak) { ', since ' + (Day $days[$i + 1].date 'd MMM') } else { '' }
+$totalText =$total.ToString('N0', $inv); $dayWord = if ($streak -eq 1) { 'day' } else { 'days' }
 $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 372" role="img" aria-label="$totalText contributions in the last year. Current streak: $streak $dayWord.">
 <style>
 text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#a9bdd0}
-.n{font-weight:700;font-size:54px;fill:#ffb81c}.m{font-size:18px;fill:#eef4fa}.k{font-size:14px}
+.n{font-weight:700;font-size:54px;fill:#ffb81c}.m{font-size:18px;fill:#eef4fa}.k{font-size:14px}.d{font-size:13px}
 .s{transform-origin:0 0;animation:up .9s cubic-bezier(.2,.8,.3,1) backwards,wave 7s ease-in-out infinite}
 .t{animation:upt .9s cubic-bezier(.2,.8,.3,1) backwards,wavet 7s ease-in-out infinite}
 @keyframes up{from{transform:scaleY(0)}}
@@ -60,8 +76,8 @@ text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#a9bdd0}
 </style>
 <rect width="846" height="372" rx="14" fill="#0c1d30"/>
 <text class="n" x="36" y="76">$totalText</text><text class="m" x="36" y="104">contributions in the last year</text>
-<text class="n" x="36" y="172">$streak</text><text class="m" x="36" y="200">$dayWord in a row</text>
-<text class="k" x="810" y="326" text-anchor="end">Last $Weeks weeks, one block a day.</text><text class="k" x="810" y="346" text-anchor="end">Taller means more contributions.</text>
+<text class="n" x="36" y="172">$streak</text><text class="m" x="36" y="200">$dayWord in a row$since</text>
+<text class="k" x="36" y="306">$range</text><text class="k" x="36" y="326">One block a day. Taller means</text><text class="k" x="36" y="346">more contributions.</text>
 $($sb.ToString())</svg>
 "@
 $path = if ([IO.Path]::IsPathRooted($Out)) { $Out } else { Join-Path (Get-Location).Path $Out }
