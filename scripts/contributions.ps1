@@ -36,7 +36,8 @@ function Day($d, $f) { [datetime]::ParseExact($d, 'yyyy-MM-dd', $inv).ToString($
 $max = [Math]::Max(1, ($show | Measure-Object count -Maximum).Maximum)
 
 $a = [Math]::Min(32, 470 / ($n + 7)); $b = $a / 2; $x0 = 322 + $a; $y0 = 337 - 7 * $b; $s = $a - 3; $skew = Num ([Math]::Atan(0.5) * 180 / [Math]::PI)
-$top = @('#1d3a5a', '#4d86ba', '#86b9e6', '#ffb81c', '#ffd568'); $lft = @('#152c46', '#2f5f8c', '#4f86b8', '#c98a0c', '#dba32a'); $rgt = @('#11253b', '#244c72', '#3b6d9b', '#9c6a06', '#b38016')
+# No contributions: navy. Any contribution: yellow, lighter on the biggest days.
+$top = @('#1d3a5a', '#ffb81c', '#ffb81c', '#ffb81c', '#ffd568'); $lft = @('#152c46', '#c98a0c', '#c98a0c', '#c98a0c', '#dba32a'); $rgt = @('#11253b', '#9c6a06', '#9c6a06', '#9c6a06', '#b38016')
 $sb = New-Object Text.StringBuilder
 foreach ($d in ($show | Sort-Object @{e = { $_.row - $_.week } }, row)) {
   $w = $d.week - $first; $r = $d.row; $l = $d.level
