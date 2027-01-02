@@ -1,0 +1,69 @@
+# Draws the last 12 weeks of public GitHub contributions as an animated 3D SVG.
+# Works in Windows PowerShell 5.1 and PowerShell 7.
+param([string]$User = '100rab100', [string]$Out = 'assets/contributions.svg', [int]$Weeks = 12)
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+$inv = [Globalization.CultureInfo]::InvariantCulture
+function Num($n) { ([double]$n).ToString('0.##', $inv) }
+
+$html = (Invoke-WebRequest "https://github.com/users/$User/contributions" -UseBasicParsing -TimeoutSec 30).Content
+$counts = @{}
+foreach ($m in [regex]::Matches($html, '(?s)<tool-tip[^>]*for="(contribution-day-component-\d+-\d+)"[^>]*>\s*(No|[\d,]+) contribution')) {
+  $v = $m.Groups[2].Value; $counts[$m.Groups[1].Value] = if ($v -eq 'No') { 0 } else { [int]($v -replace ',', '') }
+}
+$days = foreach ($m in [regex]::Matches($html, '<td[^>]*data-date="([\d-]+)"[^>]*>')) {
+  $id = [regex]::Match($m.Value, 'id="(contribution-day-component-(\d+)-(\d+))"')
+  if (-not $counts.ContainsKey($id.Groups[1].Value)) { throw "No count found for $($m.Groups[1].Value)" }
+  [pscustomobject]@{ date = $m.Groups[1].Value; row = [int]$id.Groups[2].Value; week = [int]$id.Groups[3].Value
+    level = [int][regex]::Match($m.Value, 'data-level="(\d)"').Groups[1].Value; count = $counts[$id.Groups[1].Value] }
+}
+$days = @($days | Sort-Object date)
+if ($days.Count -lt 300) { throw "Only $($days.Count) days found. GitHub may have changed its page." }
+
+$total = [int](([regex]::Match($html, '(?s)<h2[^>]*>\s*([\d,]+)\s*contributions?').Groups[1].Value) -replace ',', '')
+# Days in a row, ending today, or yesterday when today has nothing yet
+$i = $days.Count - 1; if ($days[$i].count -eq 0) { $i-- }
+$streak = 0; while ($i -ge 0 -and $days[$i].count -gt 0) { $streak++; $i-- }
+
+$last = ($days | Measure-Object week -Maximum).Maximum; $first = $last - $Weeks + 1
+$show = @($days | Where-Object { $_.week -ge $first })
+$max = [Math]::Max(1, ($show | Measure-Object count -Maximum).Maximum)
+
+$a = 26; $b = 13; $x0 = 348; $y0 = 252; $s = 23; $skew = Num ([Math]::Atan(0.5) * 180 / [Math]::PI)
+$top = @('#1d3a5a', '#4d86ba', '#86b9e6', '#ffb81c', '#ffd568'); $lft = @('#152c46', '#2f5f8c', '#4f86b8', '#c98a0c', '#dba32a'); $rgt = @('#11253b', '#244c72', '#3b6d9b', '#9c6a06', '#b38016')
+$sb = New-Object Text.StringBuilder
+foreach ($d in ($show | Sort-Object @{e = { $_.row - $_.week } }, row)) {
+  $w = $d.week - $first; $r = $d.row; $l = $d.level
+  $h = if ($d.count) { 12 + 52 * [Math]::Sqrt($d.count / $max) } else { 4 }
+  $hw = $s; $hh = $s / 2; $hs = Num $h
+  $delay = 'animation-delay:{0}s,{1}s' -f (Num ($w * .09 + $r * .05)), (Num (3 + $w * .16 + $r * .09))
+  $g = '<g transform="translate({0} {1})">' -f ($x0 + ($w + $r) * $a), ($y0 + ($r - $w) * $b)
+  if ($d.count) { $sc = ' class="s" style="' + $delay + '"'; $tc = ' class="t" style="--h:' + $hs + 'px;' + $delay + '"' } else { $sc = ''; $tc = '' }
+  $g += '<g transform="translate(-{0} 0) skewY({1})"><rect{2} y="-{3}" width="{0}" height="{3}" fill="{4}"/></g>' -f $hw, $skew, $sc, $hs, $lft[$l]
+  $g += '<g transform="translate(0 {0}) skewY(-{1})"><rect{2} y="-{3}" width="{4}" height="{3}" fill="{5}"/></g>' -f (Num $hh), $skew, $sc, $hs, $hw, $rgt[$l]
+  $g += '<g transform="translate(0 -{0})"><path{1} d="M0-{2}L{3} 0 0 {2}-{3} 0z" fill="{4}"/></g></g>' -f $hs, $tc, (Num $hh), $hw, $top[$l]
+  [void]$sb.AppendLine($g)
+}
+$totalText = $total.ToString('N0', $inv); $dayWord = if ($streak -eq 1) { 'day' } else { 'days' }
+$svg = @"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 372" role="img" aria-label="$totalText contributions in the last year. Current streak: $streak $dayWord.">
+<style>
+text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#a9bdd0}
+.n{font-weight:700;font-size:54px;fill:#ffb81c}.m{font-size:18px;fill:#eef4fa}.k{font-size:14px}
+.s{transform-origin:0 0;animation:up .9s cubic-bezier(.2,.8,.3,1) backwards,wave 7s ease-in-out infinite}
+.t{animation:upt .9s cubic-bezier(.2,.8,.3,1) backwards,wavet 7s ease-in-out infinite}
+@keyframes up{from{transform:scaleY(0)}}
+@keyframes upt{from{transform:translateY(var(--h))}}
+@keyframes wave{0%,24%,100%{transform:scaleY(1)}12%{transform:scaleY(1.3)}}
+@keyframes wavet{0%,24%,100%{transform:translateY(0)}12%{transform:translateY(calc(var(--h)*-.3))}}
+@media(prefers-reduced-motion:reduce){.s,.t{animation:none}}
+</style>
+<rect width="846" height="372" rx="14" fill="#0c1d30"/>
+<text class="n" x="36" y="76">$totalText</text><text class="m" x="36" y="104">contributions in the last year</text>
+<text class="n" x="36" y="172">$streak</text><text class="m" x="36" y="200">$dayWord in a row</text>
+<text class="k" x="810" y="326" text-anchor="end">Last $Weeks weeks, one block a day.</text><text class="k" x="810" y="346" text-anchor="end">Taller means more contributions.</text>
+$($sb.ToString())</svg>
+"@
+$path = if ([IO.Path]::IsPathRooted($Out)) { $Out } else { Join-Path (Get-Location).Path $Out }
+[IO.File]::WriteAllText($path, $svg.Replace("`r`n", "`n"), (New-Object Text.UTF8Encoding $false))
+"$totalText contributions, $streak in a row, $($show.Count) blocks, tallest day $max"
